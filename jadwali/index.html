@@ -2603,18 +2603,34 @@ function renderWeekly(){
    MONTHLY INCOME
 ===================================================== */
 
+function studentCyclesPaid(st){
+ const credits=(Array.isArray(st.payments)?st.payments:[]).reduce((a,p)=>a+Math.max(0,Number(p.lessonCredits===undefined?4:p.lessonCredits)),0);
+ const fromPayments=Math.floor(credits/4);
+ // A student with no recorded payment and 0-1 lessons is treated as having paid cycle 1.
+ // This is silent: no payment or prepaid credit is created or displayed.
+ if(!(Array.isArray(st.payments)&&st.payments.length)&&(Array.isArray(st.completed)?st.completed.length:0)<=1)return Math.max(1,fromPayments);
+ return fromPayments;
+}
+function monthlyRemainingByCycle(list){
+ const active=list.filter(st=>(st.completed||[]).length>0||(st.payments||[]).length>0);
+ if(!active.length)return {cycle:1,remaining:0,owing:0};
+ const cycle=Math.min(...active.map(studentCyclesPaid))+1;
+ let remaining=0,owing=0;
+ list.forEach(st=>{
+  const startedCycle=(st.completed||[]).length>4*(cycle-1);
+  if(studentCyclesPaid(st)<cycle&&startedCycle){remaining+=Number(st.amount||0);owing++;}
+ });
+ return {cycle,remaining,owing};
+}
 function renderIncome(){
     const monthKey=today().slice(0,7);
     const monthlyStudents=students.filter(st=>st.payType==="شهري");
     const monthlyTotal=monthlyStudents.reduce((sum,st)=>sum+Number(st.amount||0),0);
-    const monthlyPaid=monthlyStudents.reduce((sum,st)=>{
-        const monthPayments=(st.payments||[]).filter(p=>String(p.date||"").slice(0,7)===monthKey);
-        const completedThisMonth=(Array.isArray(st.completed)?st.completed:[]).filter(d=>String(d).slice(0,7)===monthKey).length;
-        const received=monthPayments.reduce((a,p)=>a+Number(p.amount||0),0);
-        // If no lesson has been logged this month and no payment was entered, assume the monthly fee is paid.
-        return sum+(monthPayments.length?received:(completedThisMonth===0?Number(st.amount||0):0));
-    },0);
-    const monthlyRemaining=Math.max(0,monthlyTotal-monthlyPaid);
+    // Cycle-based remaining: all monthly students are measured against ONE cycle (the oldest
+    // cycle still open for the group), regardless of start dates. A student already paid for it
+    // and working in the next cycle never adds his next-cycle lessons to this remainder.
+    const cycleInfo=monthlyRemainingByCycle(monthlyStudents);
+    const monthlyRemaining=cycleInfo.remaining;
     const termStudents=students.filter(st=>st.payType==="فصلي");
     const termTotal=termStudents.reduce((sum,st)=>sum+Number(st.amount||0),0);
     const termPaid=termStudents.reduce((sum,st)=>sum+totalPaid(st),0);
@@ -2858,3 +2874,4 @@ if ('serviceWorker' in navigator) {
 
 </body>
 </html>
+
