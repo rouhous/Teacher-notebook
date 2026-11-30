@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jadwali-pwa-v19';
+const CACHE_NAME = 'jadwali-pwa-v20';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -21,3 +21,4 @@ self.addEventListener('fetch', event => {
     }).catch(() => caches.match('./index.html'));
   }));
 });
+
