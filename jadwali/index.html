@@ -1049,27 +1049,33 @@ body{margin:0}
 .app-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px;padding:4px;background:#fff;border-radius:9px;box-shadow:0 1px 5px rgba(0,0,0,.10)}
 .app-tab{border:1px solid #d8e7df;background:#f2f7f4;color:#176746;border-radius:7px;padding:7px 4px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .app-tab.active{background:#137a52;border-color:#137a52;color:#fff}
-.exam-schedule{display:flex;flex-direction:column;gap:6px}
-.exam-intro{background:#fff;border-radius:9px;padding:7px 9px;font-size:10px;line-height:1.55;color:#52615a;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.exam-warn{color:#b71c1c;font-weight:800}
-.exam-day{background:#fff;border:1px solid #d9e1df;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.08)}
-.exam-day-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#e1e5e8;border-bottom:1px solid #c5cdd2;font-size:11px;font-weight:800;color:#263238}
-.exam-day-count{font-size:9px;font-weight:800;color:#176746;background:#eef8f2;border:1px solid #cde7d7;border-radius:20px;padding:1px 7px;white-space:nowrap}
-.exam-chips{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid #eef1f0}
-.exam-chip{border:1px solid #cfe0d7;background:#f7fbf9;color:#176746;border-radius:20px;padding:4px 9px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;line-height:1.2}
-.exam-chip.on{background:#137a52;border-color:#137a52;color:#fff}
-.exam-chip-n{display:inline-block;font-size:8px;font-weight:800;opacity:.75;margin-inline-start:4px}
-.exam-chip.on .exam-chip-n{opacity:.9}
-.exam-body{padding:6px 8px 8px}
-.exam-group{margin-bottom:5px}
-.exam-group:last-child{margin-bottom:0}
-.exam-group-title{font-size:9px;font-weight:800;color:#0756a3;margin-bottom:3px}
-.exam-student{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dashed #eceff0;font-size:10px;color:#263238;cursor:pointer}
-.exam-student:last-child{border-bottom:0}
-.exam-student-name{font-weight:700;overflow-wrap:anywhere}
-.exam-student-meta{font-size:8px;color:#8a9794;white-space:nowrap}
-.exam-none{font-size:9px;color:#94a3a0;padding:2px 0}
-@media(max-width:390px){.app-tab{font-size:10px;padding:6px 3px}.exam-chip{font-size:9px}.exam-student{font-size:9px}}
+
+/* الحاوية تتكفّل بالتمرير بدل ما ينقص الجدول: الصفحة نفسها مقفولة على شاشة واحدة */
+#examSchedule{display:flex!important;width:100%!important;min-width:0!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important}
+.exam-notice{flex:0 0 auto;font-size:9px;font-weight:800;color:#b71c1c;background:#fff3f3;border:1px solid #f0c9c9;border-radius:8px;padding:3px 6px;margin-bottom:4px;line-height:1.35}
+.exam-table{flex:0 0 auto;width:100%;max-width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#d9e1df;border:1px solid #d9e1df;border-radius:10px;overflow:hidden}
+.exam-table .day-column{background:#fff;display:block;min-width:0}
+.exam-table .day-header{background:#e1e5e8;text-align:center;padding:3px 1px;border-bottom:1px solid #bbb;font-weight:800;font-size:8.5px;line-height:1.2;min-height:18px}
+.exam-pick-wrap{padding:2px;background:#f4f8f6;border-bottom:1px solid #e3e8e6}
+.exam-pick{width:100%;max-width:100%;font-family:inherit;font-size:9px;font-weight:800;color:#176746;background:#fff;border:1px solid #cfe0d7;border-radius:5px;padding:3px 1px;text-align:center;appearance:none;-webkit-appearance:none;cursor:pointer}
+.exam-pick-none{text-align:center;font-size:8px;color:#9bb0a8;padding:2px 0}
+.exam-table .students-list{display:block;width:100%}
+.exam-table .exam-card{position:relative;display:block;padding:4px 2px;border-bottom:1px solid #eef1f0;cursor:pointer;min-height:0;overflow:visible}
+.exam-table .exam-card:last-child{border-bottom:0}
+.exam-table .exam-card .student-name{font-size:9px;line-height:1.2;font-weight:800;color:#0756a3;white-space:normal;overflow-wrap:anywhere;text-align:center;width:auto;padding-inline-start:13px;padding-inline-end:2px}
+.exam-table .exam-card .student-grade{font-size:7.5px;line-height:1.15;color:#556;white-space:normal;text-align:center;width:auto;padding-inline-start:13px;padding-inline-end:2px}
+.exam-table .exam-card .student-time{font-size:8px;line-height:1.15;color:#16845b;font-weight:800;text-align:center}
+.exam-table .exam-card.dragging{opacity:.55;background:#eef5ff}
+.exam-drag{position:absolute;inset-inline-start:0;top:0;bottom:0;width:13px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#b6c6bf;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.exam-table .empty-day{display:flex;align-items:center;justify-content:center;min-height:34px;color:#bbb;font-size:9px}
+@media(max-width:390px){
+ .app-tab{font-size:10px;padding:6px 3px}
+ .exam-table .day-header{font-size:8px}
+ .exam-pick{font-size:8.5px;padding:3px 0}
+ .exam-table .exam-card .student-name{font-size:8.5px}
+ .exam-table .exam-card .student-grade{font-size:7px}
+ .exam-table .exam-card .student-time{font-size:7.5px}
+}
 
 </style>
 
@@ -1121,7 +1127,10 @@ body{margin:0}
 
     <div id="weeklySchedule" class="week-table"></div>
 
-    <div id="examSchedule" class="exam-schedule view-hidden" aria-live="polite"></div>
+    <div id="examSchedule" class="exam-schedule view-hidden">
+        <div id="examNotice" class="exam-notice" hidden></div>
+        <div id="examTable" class="exam-table"></div>
+    </div>
 
 </div>
 
@@ -2766,8 +2775,9 @@ function importBackup(event){
 
 /* =====================================================
    EXAM SCHEDULE (جدول اختبارات)
-   يُحفظ مستقلاً عن بيانات الطلبة في مفتاح خاص به،
-   ويُصدَّر مع النسخة الاحتياطية.
+   كل يوم عمود مثل الجدول الأسبوعي: اسم اليوم فوق،
+   قائمة منسدلة للصفوف، والطلبة تحت بعضهم بترتيب يسحبه.
+   يُحفظ في مفتاح خاص به ويُصدَّر مع النسخة الاحتياطية.
 ===================================================== */
 
 const EXAM_STORAGE_KEY = "jadwaliExamSchedule_v1";
@@ -2786,6 +2796,8 @@ const GRADE_ORDINALS = [
 ];
 
 let examSchedule = {};
+let examDrag = null;
+let examSuppressClick = false;
 
 function normalizeGrade(value){
 
@@ -2826,40 +2838,65 @@ function gradeRank(grade){
 
 }
 
+function emptyExamDay(){
+
+    return {grades:[], order:[]};
+
+}
+
+function normalizeExamDay(value){
+
+    const day = emptyExamDay();
+
+    /* الإصدار الأول كان يحفظ قائمة صفوف فقط */
+    if(Array.isArray(value)){
+
+        value.forEach(grade => {
+
+            const clean = normalizeGrade(grade);
+
+            if(clean && !day.grades.includes(clean)) day.grades.push(clean);
+
+        });
+
+    }else if(value && typeof value === "object"){
+
+        (Array.isArray(value.grades) ? value.grades : []).forEach(grade => {
+
+            const clean = normalizeGrade(grade);
+
+            if(clean && !day.grades.includes(clean)) day.grades.push(clean);
+
+        });
+
+        (Array.isArray(value.order) ? value.order : []).forEach(id => {
+
+            const clean = String(id === null || id === undefined ? "" : id).trim();
+
+            if(clean && !day.order.includes(clean)) day.order.push(clean);
+
+        });
+
+    }
+
+    day.grades.sort((a,b) => gradeRank(a) - gradeRank(b) || a.localeCompare(b,"ar"));
+
+    return day;
+
+}
+
 function normalizeExamSchedule(source){
-
-    const result = {};
-
-    EXAM_DAYS.forEach(day => { result[day] = []; });
 
     const days = source && typeof source === "object" &&
                  source.days && typeof source.days === "object"
         ? source.days
         : source;
 
-    if(days && typeof days === "object"){
+    const result = {};
 
-        EXAM_DAYS.forEach(day => {
-
-            const list = Array.isArray(days[day]) ? days[day] : [];
-
-            const kept = [];
-
-            list.forEach(value => {
-
-                const grade = normalizeGrade(value);
-
-                if(grade && !kept.includes(grade)) kept.push(grade);
-
-            });
-
-            kept.sort((a,b) => gradeRank(a) - gradeRank(b) || a.localeCompare(b,"ar"));
-
-            result[day] = kept;
-
-        });
-
-    }
+    EXAM_DAYS.forEach(day => {
+        result[day] = normalizeExamDay(days && typeof days === "object" ? days[day] : null);
+    });
 
     return result;
 
@@ -2889,7 +2926,7 @@ function saveExamSchedule(){
 
         localStorage.setItem(
             EXAM_STORAGE_KEY,
-            JSON.stringify({version:1, days:examSchedule})
+            JSON.stringify({version:2, days:examSchedule})
         );
 
         return true;
@@ -2903,6 +2940,19 @@ function saveExamSchedule(){
         return false;
 
     }
+
+}
+
+function examDay(day){
+
+    if(!examSchedule[day] || typeof examSchedule[day] !== "object"){
+        examSchedule[day] = emptyExamDay();
+    }
+
+    if(!Array.isArray(examSchedule[day].grades)) examSchedule[day].grades = [];
+    if(!Array.isArray(examSchedule[day].order)) examSchedule[day].order = [];
+
+    return examSchedule[day];
 
 }
 
@@ -2920,7 +2970,7 @@ function examGrades(){
 
     EXAM_DAYS.forEach(day => {
 
-        (examSchedule[day] || []).forEach(grade => {
+        examDay(day).grades.forEach(grade => {
 
             if(grade && !grades.includes(grade)) grades.push(grade);
 
@@ -2950,17 +3000,40 @@ function examGradeCounts(){
 
 }
 
-function examStudentsOfGrade(grade){
-
-    return students
-        .filter(st => normalizeGrade(st && st.grade) === grade)
-        .sort((a,b) => String(a.name || "").localeCompare(String(b.name || ""),"ar"));
-
-}
-
 function studentsWithoutGrade(){
 
     return students.filter(st => !normalizeGrade(st && st.grade)).length;
+
+}
+
+function examDayStudents(day){
+
+    const state = examDay(day);
+
+    if(!state.grades.length) return [];
+
+    const inDay = students.filter(st => state.grades.includes(normalizeGrade(st && st.grade)));
+
+    const byId = new Map(inDay.map(st => [String(st.id), st]));
+
+    const ordered = [];
+
+    /* ترتيب المستخدم أولاً، ثم أي طالب جديد يُضاف بالاسم */
+    state.order.forEach(id => {
+
+        const st = byId.get(String(id));
+
+        if(st){
+            ordered.push(st);
+            byId.delete(String(id));
+        }
+
+    });
+
+    const rest = [...byId.values()]
+        .sort((a,b) => String(a.name || "").localeCompare(String(b.name || ""),"ar"));
+
+    return ordered.concat(rest);
 
 }
 
@@ -2972,16 +3045,14 @@ function toggleExamGrade(day, grade){
 
     if(!clean) return;
 
-    if(!Array.isArray(examSchedule[day])) examSchedule[day] = [];
+    const state = examDay(day);
 
-    const list = examSchedule[day];
+    const index = state.grades.indexOf(clean);
 
-    const index = list.indexOf(clean);
+    if(index === -1) state.grades.push(clean);
+    else state.grades.splice(index,1);
 
-    if(index === -1) list.push(clean);
-    else list.splice(index,1);
-
-    list.sort((a,b) => gradeRank(a) - gradeRank(b) || a.localeCompare(b,"ar"));
+    state.grades.sort((a,b) => gradeRank(a) - gradeRank(b) || a.localeCompare(b,"ar"));
 
     saveExamSchedule();
 
@@ -2989,88 +3060,186 @@ function toggleExamGrade(day, grade){
 
 }
 
+function persistExamOrder(day, column){
+
+    if(!column) return;
+
+    const ids = [...column.querySelectorAll(".exam-card")]
+        .map(card => String(card.dataset.student || ""))
+        .filter(Boolean);
+
+    examDay(day).order = ids;
+
+    saveExamSchedule();
+
+}
+
+function examPicker(day, grades, counts, state){
+
+    if(!grades.length){
+        return `<div class="exam-pick-none">لا صفوف</div>`;
+    }
+
+    const options = grades.map(grade => {
+        const mark = state.grades.includes(grade) ? "✓ " : "";
+        const count = counts[grade] || 0;
+        return `<option value="${escapeHTML(grade)}">${mark}${escapeHTML(grade)} (${count})</option>`;
+    }).join("");
+
+    return `<select class="exam-pick" data-day="${escapeHTML(day)}" aria-label="صفوف ${escapeHTML(day)}"><option value="">＋ صف</option>${options}</select>`;
+
+}
+
+function examCard(st){
+
+    return `<div class="student-card exam-card" data-student="${escapeHTML(st.id)}">
+        <span class="exam-drag" aria-hidden="true">≡</span>
+        <div class="student-name">${escapeHTML(st.name || "")}</div>
+        <div class="student-grade">${escapeHTML(normalizeGrade(st && st.grade))}</div>
+        <div class="student-time">${escapeHTML(st.time || "")}</div>
+    </div>`;
+
+}
+
 function renderExamSchedule(){
 
-    const container = document.getElementById("examSchedule");
+    const table = document.getElementById("examTable");
 
-    if(!container) return;
+    if(!table) return;
 
     const grades = examGrades();
-
     const counts = examGradeCounts();
-
     const noGrade = studentsWithoutGrade();
 
-    const intro = `<div class="exam-intro">اختر الصف، أو أكثر من صف، اللي عنده اختبار في كل يوم، والطلبة ينزلوا تحت اليوم مباشرة. الاختيار يتحفظ على جهازك.${noGrade ? `<br><span class="exam-warn">${noGrade} طالب بدون صف — أكمل الصف في بطاقته باش ينزل في الجدول.</span>` : ""}</div>`;
+    const notice = document.getElementById("examNotice");
 
-    const daysHTML = EXAM_DAYS.map(day => {
+    if(notice){
 
-        const selected = examSchedule[day] || [];
-
-        const chips = grades.length
-            ? grades.map(grade => {
-                const on = selected.includes(grade);
-                return `<button type="button" class="exam-chip${on ? " on" : ""}" data-day="${escapeHTML(day)}" data-grade="${escapeHTML(grade)}" aria-pressed="${on ? "true" : "false"}">${escapeHTML(grade)}<span class="exam-chip-n">${counts[grade] || 0}</span></button>`;
-            }).join("")
-            : `<div class="exam-none">ما فيه صفوف بعد. أضف طالب مع الصف متاعه.</div>`;
-
-        let total = 0;
-        let body;
-
-        if(selected.length){
-
-            body = selected.map(grade => {
-
-                const list = examStudentsOfGrade(grade);
-
-                total += list.length;
-
-                if(!list.length){
-                    return `<div class="exam-group"><div class="exam-group-title">${escapeHTML(grade)}</div><div class="exam-none">ما فيه طلبة مسجّلين في هذا الصف.</div></div>`;
-                }
-
-                const rows = list.map(st => `<div class="exam-student" data-student="${escapeHTML(st.id)}"><span class="exam-student-name">${escapeHTML(st.name || "")}</span><span class="exam-student-meta">${escapeHTML(st.time || "")}</span></div>`).join("");
-
-                return `<div class="exam-group"><div class="exam-group-title">${escapeHTML(grade)}</div>${rows}</div>`;
-
-            }).join("");
-
+        if(noGrade){
+            notice.hidden = false;
+            notice.textContent = `${noGrade} طالب بدون صف — أكمل الصف في بطاقته باش ينزل في الجدول.`;
         }else{
-
-            body = `<div class="exam-none">لم تختر صفاً لهذا اليوم.</div>`;
-
+            notice.hidden = true;
+            notice.textContent = "";
         }
 
-        return `<div class="exam-day">
-            <div class="exam-day-head"><span>${day}</span><span class="exam-day-count">${total} طالب</span></div>
-            <div class="exam-chips">${chips}</div>
-            <div class="exam-body">${body}</div>
+    }
+
+    table.innerHTML = EXAM_DAYS.map(day => {
+
+        const state = examDay(day);
+        const list = examDayStudents(day);
+
+        const cards = list.length
+            ? list.map(examCard).join("")
+            : `<div class="empty-day">—</div>`;
+
+        return `<div class="day-column" data-day="${escapeHTML(day)}">
+            <div class="day-header">${day}</div>
+            <div class="exam-pick-wrap">${examPicker(day, grades, counts, state)}</div>
+            <div class="students-list">${cards}</div>
         </div>`;
 
     }).join("");
 
-    container.innerHTML = intro + daysHTML;
+}
+
+function onExamTableClick(event){
+
+    if(examSuppressClick){
+        examSuppressClick = false;
+        return;
+    }
+
+    const card = event.target.closest(".exam-card");
+
+    if(card && card.dataset.student){
+        openStudent(card.dataset.student);
+    }
 
 }
 
-function onExamScheduleClick(event){
+function onExamTableChange(event){
 
-    const chip = event.target.closest(".exam-chip");
+    const picker = event.target.closest(".exam-pick");
 
-    if(chip && chip.dataset && chip.dataset.grade !== undefined){
+    if(!picker) return;
 
-        toggleExamGrade(chip.dataset.day, chip.dataset.grade);
+    const day = picker.dataset.day;
+    const grade = picker.value;
 
-        return;
+    picker.value = "";
 
-    }
+    if(grade) toggleExamGrade(day, grade);
 
-    const row = event.target.closest(".exam-student");
+}
 
-    if(row && row.dataset && row.dataset.student){
+function onExamPointerDown(event){
 
-        openStudent(row.dataset.student);
+    const handle = event.target.closest(".exam-drag");
 
+    if(!handle) return;
+
+    const card = handle.closest(".exam-card");
+    const column = card ? card.closest(".day-column") : null;
+
+    if(!card || !column) return;
+
+    examDrag = {
+        card: card,
+        column: column,
+        day: column.dataset.day,
+        pointerId: event.pointerId,
+        moved: false
+    };
+
+    card.classList.add("dragging");
+
+    try{ handle.setPointerCapture(event.pointerId); }catch(error){}
+
+    event.preventDefault();
+
+}
+
+function onExamPointerMove(event){
+
+    if(!examDrag || event.pointerId !== examDrag.pointerId) return;
+
+    const over = document.elementFromPoint(event.clientX, event.clientY);
+
+    const target = over ? over.closest(".exam-card") : null;
+
+    if(!target || target === examDrag.card) return;
+
+    if(target.parentElement !== examDrag.card.parentElement) return;
+
+    const rect = target.getBoundingClientRect();
+    const after = event.clientY > rect.top + rect.height / 2;
+
+    target.parentElement.insertBefore(
+        examDrag.card,
+        after ? target.nextSibling : target
+    );
+
+    examDrag.moved = true;
+
+    event.preventDefault();
+
+}
+
+function onExamPointerUp(event){
+
+    if(!examDrag || event.pointerId !== examDrag.pointerId) return;
+
+    const drag = examDrag;
+
+    examDrag = null;
+
+    drag.card.classList.remove("dragging");
+
+    if(drag.moved){
+        examSuppressClick = true;
+        persistExamOrder(drag.day, drag.column);
     }
 
 }
@@ -3244,7 +3413,16 @@ loadExamSchedule();
 
 render();
 
-document.getElementById("examSchedule")?.addEventListener("click", onExamScheduleClick);
+const examTableEl = document.getElementById("examTable");
+
+if(examTableEl){
+    examTableEl.addEventListener("click", onExamTableClick);
+    examTableEl.addEventListener("change", onExamTableChange);
+    examTableEl.addEventListener("pointerdown", onExamPointerDown);
+    window.addEventListener("pointermove", onExamPointerMove, {passive:false});
+    window.addEventListener("pointerup", onExamPointerUp);
+    window.addEventListener("pointercancel", onExamPointerUp);
+}
 document.getElementById("addPayType")?.addEventListener("change", () => toggleTermPlan("add"));
 document.getElementById("editPayType")?.addEventListener("change", () => toggleTermPlan("edit"));
 
